@@ -117,6 +117,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "-BUPppN3LCeOJVx7XEaUjHNbOUeMygrVSWWVpYJgbaQ",
+  },
   alternates: {
     canonical: "/",
   },
