@@ -49,7 +49,7 @@ export function QuoteBuilder() {
   };
 
   return (
-    <Section id="quote" ariaLabelledBy="quote-title" className="bg-warm-100">
+    <Section id="quote" ariaLabelledBy="quote-title" className="bg-white">
       <Container>
         <SectionHeader
           id="quote-title"

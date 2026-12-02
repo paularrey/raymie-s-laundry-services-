@@ -23,7 +23,7 @@ export default function NotFound() {
             <span className="accent-word squiggle">missing</span>
           </h1>
 
-          <WaveLine className="mx-auto mt-6 h-12 max-w-md" color="#EA580C" />
+          <WaveLine className="mx-auto mt-6 h-12 max-w-md" color="#4E9AD1" />
 
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-body">
             The page you&apos;re looking for doesn&apos;t exist or may have
@@ -44,11 +44,6 @@ export default function NotFound() {
               <li>
                 <Link href="/services" className="transition hover:text-lime-700">
                   Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="transition hover:text-lime-700">
-                  Packages
                 </Link>
               </li>
               <li>

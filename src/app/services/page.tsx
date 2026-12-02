@@ -3,9 +3,10 @@ import { PageHeader } from "@/components/ui/page-header";
 import { ServicesClient } from "./services-client";
 
 export const metadata: Metadata = {
-  title: "Laundry Services",
+  title: "Laundry Services in Makurdi",
   description:
-    "Full list of Raymie's laundry services — wash & fold, dry cleaning, ironing, express, bedding, shoes & bags and corporate laundry with typical turnaround times.",
+    "Seven laundry services in Makurdi — wash & fold, dry cleaning, ironing, express, bedding, shoes & bags and corporate laundry, with typical turnaround times. Free pickup & delivery.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

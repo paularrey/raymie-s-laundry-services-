@@ -10,7 +10,8 @@ import { FaqAccordion } from "./faq-accordion";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: `Answers to frequently asked questions about pickup, washing, turnaround, quotes and payment at ${site.name}.`,
+  description: `Answers to frequently asked questions about pickup, washing, turnaround, quotes and payment at ${site.name}, Makurdi.`,
+  alternates: { canonical: "/faqs" },
 };
 
 export default function FaqsPage() {

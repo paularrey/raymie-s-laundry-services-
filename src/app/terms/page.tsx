@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     heading: "1. Acceptance",
-    body: `By using this website you agree to these terms. If you do not agree, please do not use the site. Placeholder text — replace with terms reviewed by your legal adviser.`,
+    body: "By using this website you agree to these terms. If you do not agree, please do not use the site. Bookings are only confirmed once our team replies to you on WhatsApp or by phone.",
   },
   {
     heading: "2. How bookings work",

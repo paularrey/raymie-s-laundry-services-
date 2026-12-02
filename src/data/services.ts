@@ -11,6 +11,7 @@ export type StaticService = {
   slug: string;
   category: string;
   icon: string;
+  image: string;
   featured: boolean;
   description: string;
   items: ServiceItem[];
@@ -21,6 +22,7 @@ type SeedService = {
   slug: string;
   category: string;
   icon: string;
+  image: string;
   featured?: boolean;
   description: string;
   items: { name: string; turnaround?: string }[];
@@ -32,6 +34,7 @@ const seed: SeedService[] = [
     slug: "wash-and-fold",
     category: "Everyday",
     icon: "washing-machine",
+    image: "/images/washandfold.jpg",
     featured: true,
     description:
       "Everyday clothes, washed, dried and neatly folded — sorted by colour and fabric so everything comes back fresh, crisp and ready to wear.",
@@ -49,6 +52,7 @@ const seed: SeedService[] = [
     slug: "dry-cleaning",
     category: "Premium",
     icon: "shirt",
+    image: "/images/drycleaningservices.jpg",
     featured: true,
     description:
       "Delicate fabrics handled with solvent-based care — suits, silk, lace and structured pieces come back flawless, on hangers or boxed.",
@@ -65,6 +69,7 @@ const seed: SeedService[] = [
     slug: "ironing-and-pressing",
     category: "Everyday",
     icon: "sparkles",
+    image: "/images/ironingandpressing.jpg",
     featured: true,
     description:
       "Sharp creases, smooth collars and a professional finish — press-only service for clean clothes that just need the final touch.",
@@ -80,6 +85,7 @@ const seed: SeedService[] = [
     slug: "express-service",
     category: "Express",
     icon: "zap",
+    image: "/images/expressservices.jpg",
     featured: true,
     description:
       "Same-day turnaround for when laundry can't wait — drop off before 10 AM and wear it again tonight. Limited daily slots.",
@@ -94,6 +100,7 @@ const seed: SeedService[] = [
     slug: "bedding-and-duvets",
     category: "Home",
     icon: "bed",
+    image: "/images/beddingsandduvet.jpg",
     featured: true,
     description:
       "Bedsheets, duvet covers, comforters and blankets deep-cleaned and returned smelling like a five-star hotel.",
@@ -110,6 +117,7 @@ const seed: SeedService[] = [
     slug: "shoes-and-bags",
     category: "Specialty",
     icon: "footprints",
+    image: "/images/shoesandbags.jpg",
     featured: true,
     description:
       "Sneakers, leather shoes, handbags and backpacks cleaned, deodorised and conditioned by hand — like-new results.",
@@ -125,6 +133,7 @@ const seed: SeedService[] = [
     slug: "corporate-and-hotel-laundry",
     category: "Business",
     icon: "building",
+    image: "/images/coporateandhotellaundry.jpg",
     featured: true,
     description:
       "Scheduled laundry for hotels, offices, restaurants and clinics — linens, uniforms and towels collected, cleaned and delivered on route.",
@@ -143,6 +152,7 @@ export const services: StaticService[] = seed.map((s) => ({
   slug: s.slug,
   category: s.category,
   icon: s.icon,
+  image: s.image,
   featured: s.featured ?? false,
   description: s.description,
   items: s.items.map((t, i) => ({

@@ -52,7 +52,7 @@ export function Testimonials() {
   if (!hasItems) return null;
 
   return (
-    <Section id="stories" ariaLabelledBy="stories-title" className="bg-warm-100">
+    <Section id="stories" ariaLabelledBy="stories-title" className="bg-white">
       <Container>
         <SectionHeader
           id="stories-title"

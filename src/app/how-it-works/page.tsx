@@ -20,7 +20,8 @@ import { site, whatsappHref, defaultWhatsAppMessage } from "@/lib/site";
 export const metadata: Metadata = {
   title: "How It Works",
   description:
-    "How Raymie's laundry works — book on WhatsApp, free pickup, 24–48 hour cleaning, delivery to your door. Four simple steps.",
+    "How Raymie's laundry works in Makurdi — book on WhatsApp, free pickup, 24–48 hour cleaning, delivery to your door. Four simple steps.",
+  alternates: { canonical: "/how-it-works" },
 };
 
 const extraPoints = [

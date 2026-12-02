@@ -23,20 +23,13 @@ export const processSteps: ProcessStep[] = [
   },
   {
     num: "03",
-    title: "Wash",
+    title: "Wash & Fold",
     short: "Wash",
-    body: "Sorted by colour and fabric, treated for stains and cleaned with eco-friendly detergents — wash & fold, dry clean or press, your call.",
+    body: "Sorted by colour and fabric, treated for stains and cleaned with eco-friendly detergents — then folded, pressed and garment-bagged with care.",
     icon: "machine",
   },
   {
     num: "04",
-    title: "Fold",
-    short: "Fold",
-    body: "Every piece is folded, pressed and garment-bagged with care, so nothing arrives creased or mixed up.",
-    icon: "shirt",
-  },
-  {
-    num: "05",
     title: "Deliver",
     short: "Deliver",
     body: "Fresh, folded clothes arrive at your door — usually within 24–48 hours, with same-day express available.",

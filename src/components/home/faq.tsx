@@ -16,7 +16,7 @@ export function FaqSection() {
   const reduce = useReducedMotion();
 
   return (
-    <Section id="faq" ariaLabelledBy="faq-title" className="bg-white">
+    <Section id="faq" ariaLabelledBy="faq-title" className="bg-lime-50">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           {/* Left: heading + contact card */}

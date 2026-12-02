@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Check, Search, X } from "lucide-react";
 import { Container, Section } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
@@ -198,6 +199,15 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
                       href={`/services/${service.slug}`}
                       className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-card-hover"
                     >
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-lime-100">
+                        <Image
+                          src={service.image}
+                          alt={service.name}
+                          fill
+                          sizes="(max-width: 768px) 92vw, (max-width: 1280px) 45vw, 360px"
+                          className="object-cover transition duration-500 group-hover:scale-105"
+                        />
+                      </div>
                       <div className={cn("border-b border-lime-100 p-6 sm:p-7", tint.bg)}>
                         <div className="flex items-start gap-4">
                           <span

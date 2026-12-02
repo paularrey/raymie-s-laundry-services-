@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export function WaveLine({
   className,
   variant = "hero",
-  color = "#84CC16",
+  color = "#4E9AD1",
   animate = true,
 }: {
   className?: string;
@@ -42,8 +42,8 @@ export function WaveLine({
           <linearGradient id={`wave-${id}`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor={color} stopOpacity="0.15" />
             <stop offset="20%" stopColor={color} stopOpacity="1" />
-            <stop offset="80%" stopColor="#F97316" stopOpacity="1" />
-            <stop offset="100%" stopColor="#F97316" stopOpacity="0.15" />
+            <stop offset="80%" stopColor="#F5C518" stopOpacity="1" />
+            <stop offset="100%" stopColor="#F5C518" stopOpacity="0.15" />
           </linearGradient>
         </defs>
         <path

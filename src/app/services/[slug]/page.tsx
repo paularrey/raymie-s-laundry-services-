@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, CalendarCheck, Phone, Timer } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
@@ -23,12 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = services.find((s) => s.slug === slug);
   if (!service) return { title: "Service not found" };
   return {
-    title: service.name,
-    description: service.description.slice(0, 160),
+    title: `${service.name} in Makurdi`,
+    description: `${service.description.slice(0, 150)} Free pickup & delivery in Makurdi.`,
+    alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.name} | ${site.name}`,
-      description: service.description.slice(0, 160),
-      images: ["/logo.jpeg"],
+      title: `${service.name} in Makurdi | ${site.name}`,
+      description: service.description.slice(0, 150),
+      images: [service.image],
     },
   };
 }
@@ -54,6 +56,24 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <Section className="bg-white">
         <Container>
+          <Reveal>
+            <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-[2rem] bg-lime-100 shadow-card sm:aspect-[21/9]">
+              <Image
+                src={service.image}
+                alt={`${service.name} at Raymie's Laundry Services, Makurdi`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 92vw, 1100px"
+                className="object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/55 to-transparent p-5 sm:p-7">
+                <span className="inline-flex rounded-full bg-tang-400 px-4 py-1.5 text-xs font-bold text-ink">
+                  {service.category}
+                </span>
+              </div>
+            </div>
+          </Reveal>
+
           <div className="grid gap-10 lg:grid-cols-3 lg:gap-12">
             {/* Intro card + full item list */}
             <div className="lg:col-span-2">
@@ -188,8 +208,8 @@ export default async function ServiceDetailPage({ params }: Props) {
                   Book a Pickup
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>
-                <ButtonLink href="/pricing" variant="outline" size="lg">
-                  See packages
+                <ButtonLink href="/services" variant="outline" size="lg">
+                  All services
                 </ButtonLink>
               </div>
             }

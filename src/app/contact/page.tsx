@@ -10,8 +10,9 @@ import { cn } from "@/lib/utils";
 import { site, whatsappHref, defaultWhatsAppMessage } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Get in touch with ${site.name} — phone, WhatsApp, address, opening hours and a direct contact form.`,
+  title: "Contact & Location",
+  description: `Get in touch with ${site.name} in Makurdi — phone, WhatsApp, address at Front of Gyado White House, opening hours and a direct contact form.`,
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -26,7 +27,7 @@ export default function ContactPage() {
     },
     {
       label: "Call us",
-      value: site.phone,
+      value: `${site.phone} · ${site.altPhone}`,
       hint: site.hoursLabel,
       Icon: Phone,
       href: `tel:${site.phoneHref}`,
@@ -116,13 +117,12 @@ export default function ContactPage() {
                 {/* Map placeholder */}
                 <div className="overflow-hidden rounded-[2rem] border border-warm-200 bg-white shadow-card">
                   <div className="relative aspect-[16/9] bg-warm-100">
-                    {/* TODO: replace with an embedded Google/Apple map of your drop-off point */}
                     <Image
-                      src="/images/map-placeholder.jpg"
-                      alt="Map placeholder showing the Raymie's drop-off location"
+                      src="/images/IMG-20261127-WA0025.jpg"
+                      alt="Raymie's Laundry Services shop front in front of Gyado White House, Makurdi"
                       fill
                       sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                     <span
                       className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-tang-400 to-lemon-300 text-ink shadow-glow"
@@ -139,9 +139,8 @@ export default function ContactPage() {
                       <h2 className="text-sm font-extrabold text-ink">{site.name}</h2>
                       <p className="mt-1 text-sm text-muted">{site.address}</p>
                     </div>
-                    {/* TODO: replace the query with your real map coordinates */}
                     <a
-                      href="https://maps.google.com/?q=laundry+service"
+                      href={`https://maps.google.com/?q=${encodeURIComponent(site.address)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-body"

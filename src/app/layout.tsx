@@ -4,9 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWidgets } from "@/components/layout/floating-widgets";
-import { CursorGlow } from "@/components/ui/cursor-glow";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { Preloader } from "@/components/ui/preloader";
+import { Snowfall } from "@/components/layout/snowfall";
 import { site } from "@/lib/site";
 
 const outfit = Outfit({
@@ -31,12 +29,15 @@ const jsonLd = {
   description: site.description,
   url: site.url,
   telephone: site.phoneHref,
-  image: `${site.url}/logo.jpeg`,
+  image: `${site.url}/images/og-brand.jpg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address,
+    addressLocality: "Makurdi",
+    addressRegion: "Benue State",
     addressCountry: "NG",
   },
+  priceRange: "₦₦",
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -53,25 +54,35 @@ const jsonLd = {
       closes: "23:59",
     },
   ],
-  areaServed: { "@type": "City", name: "Lagos" },
+  areaServed: { "@type": "City", name: "Makurdi" },
   sameAs: site.socials.map((s) => s.href).filter((h) => !h.startsWith("TODO")),
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default:
+      "Laundry Services in Makurdi | Raymie's — Wash, Dry & Deliver 24/7",
     template: `%s | ${site.name}`,
   },
-  description: site.description,
+  description:
+    "Raymie's Laundry Services in Makurdi — free pickup & delivery, wash & fold, dry cleaning, ironing and express laundry. Open 24/7 across Makurdi, Benue State. Book on WhatsApp in 2 minutes.",
   applicationName: site.name,
   keywords: [
+    "laundry services in Makurdi",
+    "laundry in Makurdi",
+    "best laundry in Makurdi",
+    "wash and fold Makurdi",
+    "dry cleaning Makurdi",
+    "pickup and delivery laundry Makurdi",
+    "ironing service Makurdi",
+    "express laundry Makurdi",
+    "24/7 laundry",
     "laundry service",
     "wash and fold",
     "dry cleaning",
     "pickup and delivery laundry",
     "ironing service",
-    "24/7 laundry",
     site.name,
   ],
   icons: {
@@ -83,26 +94,31 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
+    title: "Laundry Services in Makurdi | Raymie's — Wash, Dry & Deliver 24/7",
+    description:
+      "Free pickup & delivery laundry in Makurdi — wash & fold, dry cleaning, ironing and express service. Open 24/7. Book on WhatsApp.",
     images: [
       {
-        url: "/logo.jpeg",
-        width: 640,
-        height: 640,
-        alt: `${site.name} logo`,
+        url: "/images/og-brand.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Raymie's Laundry Services, Makurdi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
-    images: ["/logo.jpeg"],
+    title: "Laundry Services in Makurdi | Raymie's",
+    description:
+      "Free pickup & delivery laundry in Makurdi — wash & fold, dry cleaning, ironing and express. Open 24/7.",
+    images: ["/images/og-brand.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+  },
+  alternates: {
+    canonical: "/",
   },
 };
 
@@ -125,15 +141,13 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <ScrollProgress />
-        <CursorGlow />
-        <Preloader />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />
         <FloatingWidgets />
+        <Snowfall />
       </body>
     </html>
   );

@@ -2,27 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CalendarCheck, Clock, Heart, Sparkles } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
-import { RotatingBadge } from "@/components/ui/glass-card";
 import { heroSlides } from "@/data/hero";
 import { whatsappHref, defaultWhatsAppMessage } from "@/lib/site";
-
-const chips: { icon: LucideIcon; label: string; dot: string; pos: string }[] = [
-  { icon: Clock, label: "Open 24/7", dot: "bg-lemon-300", pos: "-left-3 top-[16%] sm:-left-8 lg:-left-14" },
-  { icon: CalendarCheck, label: "Free pickup", dot: "bg-tang-300", pos: "-right-2 top-[46%] sm:-right-6 lg:-right-12" },
-  { icon: Heart, label: "Fabric-safe care", dot: "bg-lime-300", pos: "-left-2 bottom-[14%] sm:-left-6 lg:-left-10" },
-];
-
-const bubbles = [
-  { left: "18%", size: 16, duration: "6s", delay: "0s" },
-  { left: "42%", size: 10, duration: "7.2s", delay: "1.4s" },
-  { left: "68%", size: 20, duration: "8s", delay: "2.8s" },
-  { left: "84%", size: 12, duration: "6.6s", delay: "4s" },
-];
 
 export function Hero() {
   const [index, setIndex] = useState(0);
@@ -37,15 +21,18 @@ export function Hero() {
 
   return (
     <section
-      className="relative overflow-hidden bg-white pb-14 pt-10 md:pb-20 md:pt-16"
+      className="relative overflow-hidden bg-white pb-14 pt-28 md:pb-20 md:pt-36"
       aria-labelledby="hero-title"
     >
-      
-      
-      
+      {/* Shop sign — subtle brand backdrop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[url('/images/brandlogo.jpg')] bg-cover bg-[center_40%] opacity-[0.18]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/85 to-white" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent" />
+      </div>
 
       <Container className="relative">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
           <div className="relative z-10 max-w-xl">
             <Badge tone="accent" icon={<Sparkles className="h-3.5 w-3.5" />}>
               {slide.eyebrow}
@@ -64,7 +51,7 @@ export function Hero() {
               {slide.body}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8">
               <a
                 href={whatsappHref(defaultWhatsAppMessage)}
                 target="_blank"
@@ -77,13 +64,6 @@ export function Hero() {
                 </svg>
                 Book on WhatsApp
               </a>
-              <Link
-                href="/pricing"
-                className="spring inline-flex min-h-[56px] items-center gap-2 rounded-full border-2 border-lime-500 bg-white px-8 text-base font-bold text-ink hover:bg-lime-50"
-              >
-                See packages
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
             </div>
 
             {heroSlides.length > 1 && (
@@ -105,71 +85,59 @@ export function Hero() {
             )}
           </div>
 
-          <div className="relative mx-auto w-full max-w-[480px] lg:max-w-none">
-            <div className="relative mx-auto aspect-square w-[88%] max-w-[420px] animate-float-slow sm:w-[78%] lg:w-full lg:max-w-[470px]">
-              <div
-                className="absolute -inset-6 rounded-[3rem] bg-lime-200/70 blur-2xl"
-                aria-hidden="true"
-              />
+          {/* Real-photo collage */}
+          <div className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-8 rounded-[4rem] bg-lime-200/60 blur-3xl"
+            />
 
-              <div className="glass relative h-full w-full overflow-hidden rounded-[2.25rem] p-3">
-                <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] bg-white">
-                  <Image
-                    src="/images/washm-door.png"
-                    alt="Washing machine door with swirling water at Raymie's Laundry Services"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 44vw, 440px"
-                    className="object-contain"
-                  />
-                  <span
-                    className="pointer-events-none absolute left-[8%] top-[6%] h-[34%] w-[40%] -rotate-12 rounded-full bg-gradient-to-br from-white/70 to-transparent blur-[2px]"
-                    aria-hidden="true"
-                  />
-                  {bubbles.map((b) => (
-                    <span
-                      key={b.left}
-                      className="porthole-bubble absolute bottom-0 rounded-full bg-white/70 ring-1 ring-white/70"
-                      style={{
-                        left: b.left,
-                        width: b.size,
-                        height: b.size,
-                        animationDuration: b.duration,
-                        animationDelay: b.delay,
-                      }}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <span
-                  className="pointer-events-none absolute inset-0 rounded-[2.25rem] ring-1 ring-inset ring-white/90"
-                  aria-hidden="true"
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2.5rem] bg-lime-100 shadow-card sm:aspect-[5/4] lg:aspect-[4/4.6]">
+              <Image
+                src="/images/IMG-20261127-WA0015.jpg"
+                alt="A team member folding fresh laundry at Raymie's Laundry Services, Makurdi"
+                fill
+                priority
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 44vw, 500px"
+                className="object-cover"
+              />
+            </div>
+
+            {/* Storefront card */}
+            <div className="absolute -bottom-7 -left-1 w-[52%] max-w-[240px] overflow-hidden rounded-[1.5rem] border-4 border-white bg-white shadow-card sm:-left-5">
+              <div className="relative aspect-[16/10]">
+                <Image
+                  src="/images/IMG-20261127-WA0025.jpg"
+                  alt="Raymie's Laundry Services shop front at night in Makurdi"
+                  fill
+                  sizes="240px"
+                  className="object-cover object-top"
                 />
               </div>
+              <div className="px-3.5 py-3">
+                <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">
+                  Find us at
+                </p>
+                <p className="mt-1 font-heading text-xs font-extrabold leading-snug text-ink sm:text-sm">
+                  Front of Gyado White House, Makurdi
+                </p>
+              </div>
+            </div>
 
-              <RotatingBadge className="absolute -bottom-6 right-0 scale-90 sm:-right-4 sm:scale-100" />
-
-              {chips.map(({ icon: Icon, label, dot, pos }) => (
-                <div key={label} className={`absolute ${pos}`}>
-                  <span className="glass spring flex items-center gap-2 rounded-full py-2 pl-2 pr-4 text-xs font-bold text-ink shadow-card">
-                    <span className={`flex h-7 w-7 items-center justify-center rounded-full ${dot} text-ink`}>
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    {label}
-                  </span>
-                </div>
-              ))}
+            {/* Open badge */}
+            <div className="absolute -top-4 right-3 rounded-full bg-tang-400 px-4 py-2 text-xs font-bold text-ink shadow-glow sm:right-8">
+              Open 24/7
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-lime-200/70 pt-6 text-xs font-bold uppercase tracking-[0.16em] text-muted md:mt-16">
+        <div className="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-lime-200/70 pt-6 text-xs font-bold uppercase tracking-[0.16em] text-muted md:mt-20">
           <span>Open 24/7</span>
           <span className="hidden h-1 w-1 rounded-full bg-tang-400 sm:block" aria-hidden="true" />
           <span>Free pickup &amp; delivery</span>
           <span className="hidden h-1 w-1 rounded-full bg-tang-400 sm:block" aria-hidden="true" />
           <span>Eco-friendly detergents</span>
-                  </div>
+        </div>
       </Container>
     </section>
   );

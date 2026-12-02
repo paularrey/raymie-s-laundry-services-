@@ -1,77 +1,37 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { Clock, Truck, Timer, MapPin } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { stats } from "@/data/stats";
+import { site } from "@/lib/site";
 
-function useCounter(target: number, active: boolean) {
-  const reduce = useReducedMotion();
-  const [value, setValue] = useState(0);
+const facts: { icon: LucideIcon; title: string; detail: string }[] = [
+  { icon: Clock, title: "Open 24/7", detail: "Book any hour, any day" },
+  { icon: Truck, title: "Free pickup & delivery", detail: "Within Makurdi" },
+  { icon: Timer, title: "24–48h turnaround", detail: "Same-day on request" },
+  { icon: MapPin, title: "Drop off at the shop", detail: site.shortAddress },
+];
 
-  useEffect(() => {
-    if (!active || reduce) return;
-    let frame = 0;
-    const duration = 1600;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(target * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [target, active, reduce]);
-
-  if (reduce) return target;
-  if (!active) return 0;
-  return value;
-}
-
-function Counter({
-  value,
-  suffix,
-  label,
-  active,
-}: {
-  value: number;
-  suffix: string;
-  label: string;
-  active: boolean;
-}) {
-  const n = useCounter(value, active);
+export function FactsBand() {
   return (
-    <div className="px-4 py-6 text-center md:px-8">
-      <p className="font-heading text-4xl font-extrabold tracking-tight text-ink md:text-5xl lg:text-6xl">
-        {n.toLocaleString("en-NG")}
-        <span className="text-tang-500">{suffix}</span>
-      </p>
-      <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-muted md:text-sm">
-        {label}
-      </p>
-    </div>
-  );
-}
-
-export function StatsBand() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
-  return (
-    <div
-      className="relative bg-white py-16 md:py-20"
-      ref={ref}
-    >
-
-      
-
-      <Container className="relative">
-        <div className="grid grid-cols-2 divide-x divide-y divide-warm-200 md:grid-cols-4 md:divide-y-0">
-          {stats.map((s) => (
-            <Counter key={s.label} {...s} active={inView} />
+    <div className="relative bg-white py-12 md:py-14">
+      <Container>
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map(({ icon: Icon, title, detail }) => (
+            <li
+              key={title}
+              className="flex items-start gap-4 rounded-2xl border border-lime-200 bg-lime-50 px-5 py-5"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-lime-700 shadow-soft">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-heading text-sm font-extrabold uppercase tracking-wide text-ink">
+                  {title}
+                </span>
+                <span className="mt-1 block text-sm text-muted">{detail}</span>
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </div>
   );

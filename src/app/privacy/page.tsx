@@ -79,8 +79,8 @@ export default function PrivacyPage() {
                     Last updated: November 2026
                   </Badge>
                   <p className="text-xs leading-relaxed text-muted">
-                    Placeholder content — have your legal adviser review before
-                    launch.
+                    Questions about your data? Message us on WhatsApp at {site.phone} and we
+                    will respond promptly.
                   </p>
                 </div>
 

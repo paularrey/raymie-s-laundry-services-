@@ -8,13 +8,10 @@ import {
   AlertCircle,
   MessageCircle,
   CalendarCheck,
-  Info,
 } from "lucide-react";
 import { zodResolver } from "@/lib/zod-resolver";
-import { Confetti } from "@/components/ui/confetti";
 import { bookingSchema, type BookingInput } from "@/lib/validation";
 import { services } from "@/data/services";
-import { plans } from "@/data/pricing";
 import { site, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +34,6 @@ function FieldError({ message }: { message?: string }) {
 
 type Props = {
   preselectedService?: string | null;
-  preselectedPlan?: string | null;
 };
 
 function todayISO() {
@@ -46,12 +42,11 @@ function todayISO() {
 }
 
 /** Booking form → validates, then opens a pre-filled WhatsApp pickup request. */
-export function BookingForm({ preselectedService, preselectedPlan }: Props) {
+export function BookingForm({ preselectedService }: Props) {
   const [sentLink, setSentLink] = useState<string | null>(null);
 
   const initialService =
     services.find((s) => s.slug === preselectedService)?.name ?? "";
-  const initialPlan = plans.find((p) => p.slug === preselectedPlan);
 
   const {
     register,
@@ -82,7 +77,6 @@ export function BookingForm({ preselectedService, preselectedPlan }: Props) {
       `Phone: ${data.phone}`,
       `Pickup address: ${data.address}`,
       `Service: ${data.service}`,
-      initialPlan ? `Plan: ${initialPlan.name} (${initialPlan.slug})` : null,
       `Pickup date: ${data.pickupDate}`,
       data.slot ? `Preferred time: ${data.slot}` : "Preferred time: Any time",
       data.notes ? `Notes: ${data.notes}` : null,
@@ -103,7 +97,6 @@ export function BookingForm({ preselectedService, preselectedPlan }: Props) {
         role="status"
         className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-lime-200 bg-lime-50 px-6 py-16 text-center"
       >
-        <Confetti />
         <CircleCheck className="h-12 w-12 text-lime-700" aria-hidden="true" />
         <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-ink">
           Your pickup request is ready!
@@ -159,13 +152,6 @@ export function BookingForm({ preselectedService, preselectedPlan }: Props) {
           </p>
         </div>
       </div>
-
-      {initialPlan ? (
-        <p className="mt-5 flex items-center gap-2 rounded-2xl border border-tang-200 bg-tang-50 px-4 py-3 text-sm font-semibold text-tang-800">
-          <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-          Booking the <strong>{initialPlan.name}</strong> plan.
-        </p>
-      ) : null}
 
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Send, CircleCheck, AlertCircle, MessageCircle } from "lucide-react";
 import { zodResolver } from "@/lib/zod-resolver";
-import { Confetti } from "@/components/ui/confetti";
 import { contactSchema, type ContactInput } from "@/lib/validation";
 import { site, whatsappHref } from "@/lib/site";
 
@@ -66,7 +65,6 @@ export function ContactForm() {
         role="status"
         className="relative flex flex-col items-center overflow-hidden rounded-[2rem] border border-lime-200 bg-lime-50 px-6 py-16 text-center"
       >
-        <Confetti />
         <CircleCheck className="h-12 w-12 text-lime-700" aria-hidden="true" />
         <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-ink">
           WhatsApp is open — thank you!
@@ -183,7 +181,7 @@ export function ContactForm() {
           <input
             id="contact-subject"
             type="text"
-            placeholder="e.g. Question about the Family Bundle"
+            placeholder="e.g. Question about a service"
             className="input-base"
             aria-invalid={Boolean(errors.subject)}
             {...register("subject")}
