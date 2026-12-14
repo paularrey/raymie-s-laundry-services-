@@ -144,7 +144,7 @@ export function ContactForm() {
             id="contact-phone"
             type="tel"
             autoComplete="tel"
-            placeholder="0802 755 6093"
+            placeholder="0812 345 6789"
             className="input-base"
             aria-invalid={Boolean(errors.phone)}
             {...register("phone")}

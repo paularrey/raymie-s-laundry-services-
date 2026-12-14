@@ -16,10 +16,17 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const cards = [
+  const cards: {
+    label: string;
+    value: string | null;
+    hint: string | null;
+    Icon: typeof MapPin;
+    href: string | null;
+    tint: string;
+  }[] = [
     {
       label: "WhatsApp us",
-      value: site.phone,
+      value: null,
       hint: "Fastest — replies around the clock",
       Icon: MessageCircle,
       href: whatsappHref(defaultWhatsAppMessage),
@@ -27,7 +34,7 @@ export default function ContactPage() {
     },
     {
       label: "Call us",
-      value: `${site.phone} · ${site.altPhone}`,
+      value: null,
       hint: site.hoursLabel,
       Icon: Phone,
       href: `tel:${site.phoneHref}`,
@@ -78,9 +85,11 @@ export default function ContactPage() {
                   <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-muted">
                     {label}
                   </p>
-                  <p className="mt-2 text-base font-extrabold leading-snug text-ink">
-                    {value}
-                  </p>
+                  {value ? (
+                    <p className="mt-2 text-base font-extrabold leading-snug text-ink">
+                      {value}
+                    </p>
+                  ) : null}
                   {hint ? <p className="mt-1 text-sm text-muted">{hint}</p> : null}
                 </>
               );

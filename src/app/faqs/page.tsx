@@ -66,10 +66,10 @@ export default function FaqsPage() {
                   </a>
                   <a
                     href={`tel:${site.phoneHref}`}
+                    aria-label={`Call ${site.name}`}
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-lime-200 px-6 py-3 text-sm font-bold text-ink transition hover:bg-lime-50"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" />
-                    {site.phone}
                   </a>
                 </div>
               </div>

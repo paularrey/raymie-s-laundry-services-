@@ -39,7 +39,7 @@ const sections = [
   },
   {
     heading: "7. Your rights",
-    body: `You may request access to, correction of, or deletion of your personal data. Message us on WhatsApp at ${site.phone} or call us and we will act on your request promptly.`,
+    body: `You may request access to, correction of, or deletion of your personal data. Message us on WhatsApp or call us and we will act on your request promptly.`,
   },
   {
     heading: "8. Security",
@@ -51,7 +51,7 @@ const sections = [
   },
   {
     heading: "10. Changes & contact",
-    body: `We may update this policy from time to time; the latest version always appears on this page. Questions: message ${site.name} on WhatsApp at ${site.phone} or call ${site.phone}.`,
+    body: `We may update this policy from time to time; the latest version always appears on this page. Questions: message ${site.name} on WhatsApp or call us.`,
   },
 ];
 
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
                     Last updated: November 2026
                   </Badge>
                   <p className="text-xs leading-relaxed text-muted">
-                    Questions about your data? Message us on WhatsApp at {site.phone} and we
+                    Questions about your data? Message us on WhatsApp and we
                     will respond promptly.
                   </p>
                 </div>

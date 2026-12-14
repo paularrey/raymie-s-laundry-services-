@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarCheck, MessageCircle, Phone, Snowflake } from "lucide-react";
+import { ArrowRight, CalendarCheck, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
@@ -21,11 +21,6 @@ export function FinalCta() {
               className="pointer-events-none absolute inset-x-0 top-6 h-14 opacity-40"
               color="#FFD24D"
             />
-
-            <span className="absolute left-6 top-8 inline-flex -rotate-3 items-center gap-1.5 rounded-full bg-white/15 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white ring-1 ring-white/30 sm:left-12">
-              <Snowflake className="h-3.5 w-3.5 text-tang-400" aria-hidden="true" />
-              Holiday bookings open
-            </span>
 
             <span className="absolute right-6 top-10 hidden -rotate-6 rounded-full bg-tang-400 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-ink shadow-soft sm:inline-flex sm:right-12">
               No payment online
@@ -59,10 +54,10 @@ export function FinalCta() {
                 </a>
                 <a
                   href={`tel:${site.phoneHref}`}
-                  className="inline-flex min-h-[56px] items-center gap-2 rounded-full border-2 border-white/40 bg-white/10 px-9 text-base font-bold text-white transition hover:border-tang-400 hover:-translate-y-0.5"
+                  aria-label={`Call ${site.name}`}
+                  className="inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/40 bg-white/10 text-white transition hover:border-tang-400 hover:-translate-y-0.5"
                 >
                   <Phone className="h-5 w-5 text-tang-400" aria-hidden="true" />
-                  Call {site.phone}
                 </a>
                 <Link
                   href="/book"

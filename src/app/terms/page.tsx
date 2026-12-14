@@ -27,7 +27,7 @@ const sections = [
   },
   {
     heading: "4. Rescheduling & cancellation",
-    body: `Contact us as early as possible to reschedule or cancel a pickup — message us on WhatsApp at ${site.phone}. Pickups missed without notice may attract a re-delivery fee.`,
+    body: `Contact us as early as possible to reschedule or cancel a pickup — message us on WhatsApp. Pickups missed without notice may attract a re-delivery fee.`,
   },
   {
     heading: "5. Turnaround times",

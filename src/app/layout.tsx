@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Outfit, DM_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWidgets } from "@/components/layout/floating-widgets";
-import { Snowfall } from "@/components/layout/snowfall";
 import { site } from "@/lib/site";
 
 const outfit = Outfit({
@@ -119,6 +119,7 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "-BUPppN3LCeOJVx7XEaUjHNbOUeMygrVSWWVpYJgbaQ",
+    other: { "google-adsense-account": "ca-pub-9742734809647193" },
   },
   alternates: {
     canonical: "/",
@@ -150,7 +151,12 @@ export default function RootLayout({
         </main>
         <Footer />
         <FloatingWidgets />
-        <Snowfall />
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9742734809647193"
+          crossOrigin="anonymous"
+          strategy="beforeInteractive"
+        />
       </body>
     </html>
   );

@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone, Clock, MessageCircle, Snowflake } from "lucide-react";
+import { MapPin, Phone, Clock, MessageCircle } from "lucide-react";
 import { site, whatsappHref, defaultWhatsAppMessage } from "@/lib/site";
 import { CurrentYear } from "@/components/ui/current-year";
 import { Container } from "@/components/ui/container";
 import { WaveLine } from "@/components/ui/wave-line";
-import { useIsDecember } from "@/lib/use-is-december";
 
 const supportLinks = [
   { label: "Contact Us", href: "/contact" },
@@ -17,37 +16,13 @@ const supportLinks = [
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
-/* Festive string-of-lights colours */
-const lightColors = ["#e11d48", "#22c55e", "#ffd24d", "#4E9AD1"];
-
 export function Footer() {
-  const christmas = useIsDecember();
-
   return (
     <footer className="relative bg-ink text-lime-100">
       {/* Wave running across the top edge */}
       <div className="absolute inset-x-0 top-0 opacity-70">
         <WaveLine variant="divider" className="h-12" color="#FFD24D" animate={false} />
       </div>
-
-      {/* Fairy lights (December only) */}
-      {christmas && (
-        <div aria-hidden="true" className="absolute inset-x-0 top-14 overflow-hidden">
-          <div className="mx-auto h-px w-full max-w-4xl bg-white/25" />
-          <div className="mx-auto -mt-[5px] flex max-w-4xl justify-between px-6">
-            {Array.from({ length: 16 }).map((_, i) => (
-              <span
-                key={i}
-                className="h-2.5 w-2.5 rounded-full"
-                style={{
-                  backgroundColor: lightColors[i % lightColors.length],
-                  boxShadow: `0 0 10px ${lightColors[i % lightColors.length]}`,
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      )}
 
       <Container className="relative pb-10 pt-28 md:pt-32">
         {/* Large wordmark */}
@@ -89,15 +64,13 @@ export function Footer() {
                 <span>{site.address}</span>
               </li>
               <li className="flex gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-tang-400" aria-hidden="true" />
-                <span className="flex flex-col">
-                  <a href={`tel:${site.phoneHref}`} className="transition hover:text-white">
-                    {site.phone}
-                  </a>
-                  <a href={`tel:${site.altPhoneHref}`} className="transition hover:text-white">
-                    {site.altPhone}
-                  </a>
-                </span>
+                <a
+                  href={`tel:${site.phoneHref}`}
+                  aria-label={`Call ${site.name}`}
+                  className="mt-0.5 shrink-0 text-tang-400 transition hover:text-white"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                </a>
               </li>
               <li className="flex gap-3">
                 <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
@@ -180,16 +153,6 @@ export function Footer() {
             <Link href="/faqs" className="transition hover:text-white">FAQs</Link>
           </p>
         </div>
-
-        {/* Season's greeting (December only) */}
-        {christmas && (
-          <p className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold text-tang-400">
-            <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-            Season&apos;s Greetings from the Raymie&apos;s team — see you in the new year with fresh
-            clothes.
-            <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-          </p>
-        )}
 
         {/* Footer credit */}
         <p className="mt-4 text-center text-[11px] text-lime-300/80">

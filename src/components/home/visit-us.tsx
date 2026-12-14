@@ -7,10 +7,10 @@ import { site, whatsappHref, defaultWhatsAppMessage } from "@/lib/site";
 
 /** Shop front, address and directions — the "come visit us" block. */
 export function VisitUs() {
-  const details = [
+  const details: { icon: typeof MapPin; label: string; value: string; href?: string }[] = [
     { icon: MapPin, label: "Location", value: site.address },
     { icon: Clock, label: "Hours", value: "Open 24/7 — every day" },
-    { icon: Phone, label: "Call us", value: `${site.phone} · ${site.altPhone}` },
+    { icon: Phone, label: "Call us", value: "", href: `tel:${site.phoneHref}` },
   ];
 
   return (
@@ -29,18 +29,26 @@ export function VisitUs() {
           <Reveal className="flex">
             <div className="flex w-full flex-col justify-between rounded-[2rem] bg-white p-8 shadow-card sm:p-10">
               <ul className="space-y-6">
-                {details.map(({ icon: Icon, label, value }) => (
+                {details.map(({ icon: Icon, label, value, href }) => (
                   <li key={label} className="flex items-start gap-4">
                     <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lime-100 text-lime-700">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                      {href ? (
+                        <a href={href} aria-label={label}>
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      )}
                     </span>
                     <span className="min-w-0">
                       <span className="block text-xs font-bold uppercase tracking-[0.16em] text-muted">
                         {label}
                       </span>
-                      <span className="mt-1 block font-heading text-base font-extrabold leading-snug text-ink">
-                        {value}
-                      </span>
+                      {value ? (
+                        <span className="mt-1 block font-heading text-base font-extrabold leading-snug text-ink">
+                          {value}
+                        </span>
+                      ) : null}
                     </span>
                   </li>
                 ))}

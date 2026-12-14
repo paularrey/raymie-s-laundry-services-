@@ -5,16 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, CalendarCheck, Phone, TreePine, Star } from "lucide-react";
+import { Menu, X, CalendarCheck, Phone, MessageCircle } from "lucide-react";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { useIsDecember } from "@/lib/use-is-december";
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isDecember = useIsDecember();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -66,31 +64,6 @@ export function Navbar() {
               className="transition-all duration-300"
               priority
             />
-            {isDecember && (
-              <span
-                className="relative -ml-1 hidden shrink-0 sm:block"
-                aria-hidden="true"
-                title="Merry Christmas"
-              >
-                <TreePine
-                  className={cn(
-                    "text-[#16a34a] transition-all duration-300",
-                    scrolled ? "h-6 w-6" : "h-7 w-7"
-                  )}
-                  fill="#16a34a"
-                  stroke="#0f7a35"
-                />
-                <Star
-                  className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 fill-tang-400 text-tang-500 drop-shadow-[0_0_4px_rgba(255,210,77,0.9)]"
-                  fill="#ffd24d"
-                  strokeWidth={1.5}
-                />
-                {/* Ornaments */}
-                <span className="absolute left-[5px] top-[11px] h-[5px] w-[5px] rounded-full bg-[#C81E37] shadow-[0_0_3px_rgba(200,30,55,0.6)]" />
-                <span className="absolute right-[4px] top-[15px] h-[5px] w-[5px] rounded-full bg-[#ffd24d]" />
-                <span className="absolute left-[9px] top-[19px] h-[4px] w-[4px] rounded-full bg-[#C81E37]" />
-              </span>
-            )}
             <span className="leading-none">
               <span className="block font-heading text-[1.05rem] font-extrabold tracking-tight text-ink">
                 {site.name}
@@ -217,16 +190,17 @@ export function Navbar() {
                     href={`https://wa.me/${site.whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Chat with ${site.name} on WhatsApp`}
                     className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-sm font-bold text-ink"
                   >
-                    WhatsApp {site.phone}
+                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   </a>
                   <a
                     href={`tel:${site.phoneHref}`}
+                    aria-label={`Call ${site.name}`}
                     className="flex items-center justify-center gap-2 rounded-full border-2 border-lime-200 bg-white px-6 py-4 text-sm font-bold text-ink hover:border-lime-500"
                   >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    Call {site.phone}
+                    <Phone className="h-5 w-5" aria-hidden="true" />
                   </a>
                 </motion.div>
               </nav>

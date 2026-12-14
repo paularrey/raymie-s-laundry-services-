@@ -1,10 +1,8 @@
-import { site } from "@/lib/site";
-
 /** Canonical FAQ list — used by the home page accordion and /faqs. */
 export const faqs: { q: string; a: string }[] = [
   {
     q: "How do I book a pickup?",
-    a: `Tap any WhatsApp button on this site or fill in the Book a Pickup form — we'll confirm on WhatsApp within minutes. You can also call ${site.phone} directly. Bookings are open 24/7.`,
+    a: `Tap any WhatsApp button on this site or fill in the Book a Pickup form — we'll confirm on WhatsApp within minutes. You can also call us directly. Bookings are open 24/7.`,
   },
   {
     q: "How fast is your turnaround?",
@@ -20,7 +18,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How do I pay?",
-    a: `No payment is taken on this website. You settle up on delivery — cash or transfer — after you've inspected the work. Quotes are confirmed on WhatsApp before we start, so there are no surprises. Call ${site.phone} for anything unclear.`,
+    a: `No payment is taken on this website. You settle up on delivery — cash or transfer — after you've inspected the work. Quotes are confirmed on WhatsApp before we start, so there are no surprises. Call us for anything unclear.`,
   },
   {
     q: "How do you handle delicate fabrics and stains?",

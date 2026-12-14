@@ -117,13 +117,6 @@
   }
 }
 
-/* Winter snow — used by <Snowfall /> (December only) */
-@keyframes snow-fall {
-  0% { transform: translate3d(0, -12vh, 0); }
-  100% { transform: translate3d(var(--snow-drift, 40px), 112vh, 0); }
-}
-
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
@@ -362,9 +355,6 @@ h1, h2, h3, h4, h5, h6 {
   .shine:hover::before,
   .shine:focus-visible::before {
     animation: none !important;
-  }
-  #snowfall {
-    display: none !important;
   }
   .spring:hover,
   .spring:active {

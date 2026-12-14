@@ -28,10 +28,14 @@ function isFastTurnaround(turnaround: string) {
   return hours !== null && Number(hours[1]) <= 24;
 }
 
-export function ServicesClient({ services = allServices }: { services?: StaticService[] }) {
+export function ServicesClient({
+  services = allServices,
+}: {
+  services?: StaticService[];
+}) {
   const categories = useMemo(
     () => Array.from(new Set(services.map((s) => s.category))),
-    [services]
+    [services],
   );
   const tabs = useMemo(() => ["All", ...categories], [categories]);
 
@@ -120,7 +124,7 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
                       "relative z-10 min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-bold transition-colors duration-200",
                       active === tab
                         ? "text-ink"
-                        : "text-body hover:text-lime-700"
+                        : "text-body hover:text-lime-700",
                     )}
                   >
                     {tab}
@@ -162,8 +166,7 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
         <Container>
           <p className="text-sm font-semibold text-muted" aria-live="polite">
             Showing {itemCount} {itemCount === 1 ? "item" : "items"} across{" "}
-            {visible.length}{" "}
-            {visible.length === 1 ? "category" : "categories"}
+            {visible.length} {visible.length === 1 ? "category" : "categories"}
           </p>
 
           {visible.length === 0 ? (
@@ -191,7 +194,8 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
               {visible.map(({ service, items }, i) => {
                 const tint =
                   tints[
-                    Math.max(0, categories.indexOf(service.category)) % tints.length
+                    Math.max(0, categories.indexOf(service.category)) %
+                      tints.length
                   ];
                 return (
                   <Reveal key={service.slug} delay={i * 50} className="h-full">
@@ -208,21 +212,29 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
                           className="object-cover transition duration-500 group-hover:scale-105"
                         />
                       </div>
-                      <div className={cn("border-b border-lime-100 p-6 sm:p-7", tint.bg)}>
+                      <div
+                        className={cn(
+                          "border-b border-lime-100 p-6 sm:p-7",
+                          tint.bg,
+                        )}
+                      >
                         <div className="flex items-start gap-4">
                           <span
                             className={cn(
                               "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/85 shadow-soft",
-                              tint.text
+                              tint.text,
                             )}
                           >
-                            <ServiceIcon name={service.icon} className="h-6 w-6" />
+                            <ServiceIcon
+                              name={service.icon}
+                              className="h-6 w-6"
+                            />
                           </span>
                           <div className="min-w-0 flex-1">
                             <p
                               className={cn(
                                 "text-xs font-bold uppercase tracking-[0.18em]",
-                                tint.text
+                                tint.text,
                               )}
                             >
                               {service.category}
@@ -243,7 +255,10 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
 
                       <ul className="flex-1 divide-y divide-lime-100 px-6 pb-2 pt-1 sm:px-7">
                         {items.map((it) => (
-                          <li key={it.id} className="flex items-center justify-between gap-3 py-3">
+                          <li
+                            key={it.id}
+                            className="flex items-center justify-between gap-3 py-3"
+                          >
                             <span className="flex min-w-0 items-center gap-2.5 text-sm font-semibold text-body">
                               <Check
                                 className="h-4 w-4 shrink-0 text-lime-700"
@@ -253,7 +268,11 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
                             </span>
                             {it.turnaround ? (
                               <Badge
-                                tone={isFastTurnaround(it.turnaround) ? "mint" : "cream"}
+                                tone={
+                                  isFastTurnaround(it.turnaround)
+                                    ? "mint"
+                                    : "cream"
+                                }
                                 className="shrink-0"
                               >
                                 {it.turnaround}
@@ -266,11 +285,15 @@ export function ServicesClient({ services = allServices }: { services?: StaticSe
                       <div className="mt-auto flex items-center justify-between border-t border-lime-100 px-6 py-4 sm:px-7">
                         <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
                           {service.items.length}{" "}
-                          {service.items.length === 1 ? "item" : "items"} included
+                          {service.items.length === 1 ? "item" : "items"}{" "}
+                          included
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-lime-700 transition group-hover:gap-2.5">
                           View service
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ArrowRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
                         </span>
                       </div>
                     </Link>
